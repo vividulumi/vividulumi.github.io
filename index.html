@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>vividulumi 앱</title>
+<meta name="description" content="Nudge, 퍼티모, BirdieTech를 Google Play에서 받아 보세요.">
+<meta name="theme-color" content="#eef2f7">
+<meta property="og:type" content="website">
+<meta property="og:title" content="vividulumi 앱">
+<meta property="og:description" content="Nudge, 퍼티모, BirdieTech를 Google Play에서 받아 보세요.">
+<meta property="og:url" content="https://vividulumi.github.io/">
+<meta property="og:image" content="https://vividulumi.github.io/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23e3eaf2'/%3E%3Cpath d='M0 14q18-7 32 1v10H0z' fill='%2350d33b'/%3E%3Cpath d='M0 24q12-6 32-1v2a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7z' fill='%23005443'/%3E%3C/svg%3E">
+<link rel="preload" href="font/jua-subset.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face {
+  font-family: "Jua";
+  src: url("font/jua-subset.woff2") format("woff2");
+  font-display: swap;
+}
+
+:root {
+  --sky-top: #f6f7fb;
+  --sky-bottom: #dfe8f1;
+  --ink: #2e3238;
+  --nudge: #55728f;
+  --grass-top: #79e63d;
+  --grass-bottom: #0ab23c;
+  --navy: #18223c;
+  --forest: #005443;
+  --edge: clamp(20px, 5vw, 32px);
+  --hill: clamp(18px, 4vw, 48px);
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+html { -webkit-text-size-adjust: 100%; background: var(--forest); }
+
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr 1fr 1fr;
+  font-family: "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  background: linear-gradient(var(--sky-top), var(--sky-bottom) 45%);
+}
+html[lang="ja"] body {
+  font-family: "Hiragino Sans", "Noto Sans JP", "Noto Sans CJK JP", "Yu Gothic", system-ui, sans-serif;
+  word-break: normal;
+}
+
+/* 언어별 문구: 지금 언어가 아닌 것은 숨긴다 */
+html[lang="ko"] [data-t]:not([lang="ko"]),
+html[lang="en"] [data-t]:not([lang="en"]),
+html[lang="ja"] [data-t]:not([lang="ja"]) { display: none; }
+
+.wrap { width: 100%; max-width: 820px; margin-inline: auto; padding-inline: var(--edge); }
+
+/* 머리글 */
+header { padding-top: calc(10px + env(safe-area-inset-top)); }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+h1, h2 { font-family: "Jua", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; font-weight: 400; }
+h1 { font-size: 21px; line-height: 1.2; color: var(--nudge); }
+
+.langs { display: flex; margin-right: -10px; }
+.langs button {
+  min-width: 44px; min-height: 44px; padding: 0 10px;
+  border: 0; background: none; color: #5a6472;
+  font: inherit; font-size: 13px; white-space: nowrap; cursor: pointer;
+}
+.langs button[aria-pressed="true"] { color: var(--ink); font-weight: 700; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; }
+
+.ios-note { display: none; margin-top: 4px; padding: 10px 14px; border-radius: 12px; background: #fff; font-size: 14px; }
+.is-ios .ios-note { display: block; }
+
+/* 앱 한 칸 */
+.app { position: relative; display: flex; }
+.app .wrap { position: relative; display: flex; align-items: center; }
+.text { width: 58%; }
+h2 { font-size: clamp(30px, 8.4vw, 46px); line-height: 1.1; }
+.text p { margin-top: 6px; }
+
+.get {
+  display: inline-flex; align-items: center; min-height: 44px; margin-top: 12px; padding: 0 18px;
+  border-radius: 14px; font-size: 15px; font-weight: 700; white-space: nowrap; text-decoration: none;
+}
+.get::after { content: ""; position: absolute; inset: 0; }   /* 칸 전체를 눌러도 이동 */
+.get:active { opacity: .85; }
+.app:has(.get:focus-visible) { outline: 3px solid currentColor; outline-offset: -6px; }
+.langs button:focus-visible { outline: 3px solid var(--nudge); outline-offset: -4px; border-radius: 10px; }
+
+.art { position: absolute; pointer-events: none; }
+
+/* 하늘: Nudge */
+.nudge .wrap { padding-block: 10px calc(var(--hill) + 18px); }
+.nudge .get { background: var(--nudge); color: #fff; }
+.nudge .art { right: 4%; bottom: 0; width: auto; height: min(72%, 190px, 37vw); z-index: 2; transform-origin: 50% 100%; animation: nudge 900ms 500ms ease-in-out 1; }
+@keyframes nudge {
+  25% { transform: rotate(-7deg); }
+  55% { transform: rotate(5deg); }
+  80% { transform: rotate(-2deg); }
+}
+
+/* 잔디: 퍼티모 */
+.puttimo, .birdietech { margin-top: calc(var(--hill) * -1); overflow: hidden; }
+.puttimo {
+  color: var(--navy);
+  background: linear-gradient(var(--grass-top), var(--grass-bottom));
+  border-radius: 74% 26% 0 0 / var(--hill) calc(var(--hill) * .7) 0 0;
+}
+.puttimo .wrap { padding-block: 26px calc(var(--hill) + 18px); }
+.puttimo .get { background: var(--navy); color: #fff; }
+.puttimo .art { right: calc(var(--edge) * .4); top: -10px; width: min(43%, 205px); height: auto; }
+
+/* 숲: BirdieTech */
+.birdietech {
+  color: #fff; background: var(--forest);
+  border-radius: 30% 70% 0 0 / calc(var(--hill) * .7) var(--hill) 0 0;
+}
+.birdietech .wrap { padding-block: 26px calc(22px + env(safe-area-inset-bottom)); }
+.birdietech .get { background: #fff; color: var(--forest); }
+.birdietech .art { right: calc(var(--edge) + 1%); top: 50%; width: min(33%, 210px); height: auto; translate: 0 -48%; }
+
+@media (min-width: 700px) {
+  body { font-size: 17px; }
+  .text { width: 50%; }
+  .text p { margin-top: 8px; }
+  .get { margin-top: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .nudge .art { animation: none; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="bar">
+      <h1>vividulumi</h1>
+      <div class="langs" role="group" aria-label="Language">
+        <button type="button" data-lang="ko" lang="ko" aria-pressed="true">한국어</button>
+        <button type="button" data-lang="en" lang="en" aria-pressed="false">English</button>
+        <button type="button" data-lang="ja" lang="ja" aria-pressed="false">日本語</button>
+      </div>
+    </div>
+    <p class="ios-note">
+      <span data-t lang="ko">아이폰 앱은 아직 없어요. 지금은 안드로이드 폰에서만 설치할 수 있어요.</span>
+      <span data-t lang="en">There’s no iPhone version yet. These apps install on Android phones only.</span>
+      <span data-t lang="ja">iPhone版はまだありません。今はAndroidスマホにだけインストールできます。</span>
+    </p>
+  </div>
+</header>
+
+<section class="app nudge">
+  <div class="wrap">
+    <div class="text">
+      <h2>Nudge</h2>
+      <p>
+        <span data-t lang="ko">생각에 갇히거나 무기력할 때, 30초짜리 작은 행동 하나로 다시 시작해요.</span>
+        <span data-t lang="en">Feeling stuck? Restart with one tiny action that takes just 30 seconds.</span>
+        <span data-t lang="ja">考えすぎて動けないとき、30秒の小さな行動ひとつからもう一度始めよう。</span>
+      </p>
+      <a class="get" href="https://play.google.com/store/apps/details?id=com.vividulumi.missionapp">
+        <span data-t lang="ko">Google Play에서 받기</span>
+        <span data-t lang="en">Get it on Google Play</span>
+        <span data-t lang="ja">Google Playで入手</span>
+      </a>
+    </div>
+    <img class="art" src="img/nudge.webp" alt="" width="305" height="382">
+  </div>
+</section>
+
+<section class="app puttimo">
+  <div class="wrap">
+    <div class="text">
+      <h2><span data-t lang="ko">퍼티모</span><span data-t lang="en">Puttimo</span><span data-t lang="ja">Puttimo</span></h2>
+      <p>
+        <span data-t lang="ko">집 매트에서 퍼팅하면 폰 카메라가 속도와 방향, 스트로크를 재요.</span>
+        <span data-t lang="en">Putt on your mat at home. Your phone camera measures speed, direction and stroke.</span>
+        <span data-t lang="ja">自宅のマットでパットすると、スマホのカメラが速さ・方向・ストロークを測ります。</span>
+      </p>
+      <a class="get" href="https://play.google.com/store/apps/details?id=com.vividulumi.puttimo">
+        <span data-t lang="ko">Google Play에서 받기</span>
+        <span data-t lang="en">Get it on Google Play</span>
+        <span data-t lang="ja">Google Playで入手</span>
+      </a>
+    </div>
+    <img class="art" src="img/puttimo.webp" alt="" width="640" height="815">
+  </div>
+</section>
+
+<section class="app birdietech">
+  <div class="wrap">
+    <div class="text">
+      <h2>BirdieTech</h2>
+      <p>
+        <span data-t lang="ko">그린에서 공과 홀컵을 터치하면 퍼팅 라인을 분석해요.</span>
+        <span data-t lang="en">On the green, tap the ball and the hole to get your putting line analyzed.</span>
+        <span data-t lang="ja">グリーンでボールとカップをタップすると、パッティングラインを分析します。</span>
+      </p>
+      <a class="get" href="https://play.google.com/store/apps/details?id=com.golfputting.app">
+        <span data-t lang="ko">Google Play에서 받기</span>
+        <span data-t lang="en">Get it on Google Play</span>
+        <span data-t lang="ja">Google Playで入手</span>
+      </a>
+    </div>
+    <img class="art" src="img/birdietech.webp" alt="" width="505" height="560">
+  </div>
+</section>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var langs = ['ko', 'en', 'ja'];
+  var buttons = document.querySelectorAll('.langs button');
+
+  function setLang(lang) {
+    root.lang = lang;
+    buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === lang)); });
+  }
+
+  // 주소 뒤에 ?lang=en 처럼 붙이면 그 언어로, 아니면 폰 언어를 따른다. 그 밖의 언어는 영어.
+  var asked = new URLSearchParams(location.search).get('lang');
+  var device = (navigator.language || 'ko').slice(0, 2).toLowerCase();
+  setLang(langs.indexOf(asked) > -1 ? asked : langs.indexOf(device) > -1 ? device : 'en');
+
+  buttons.forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.lang); }); });
+
+  // 아이폰·아이패드에서만 안드로이드 전용 안내를 보여준다
+  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+    (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  if (ios) root.classList.add('is-ios');
+})();
+</script>
+</body>
+</html>
